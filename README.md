@@ -21,6 +21,11 @@ quick game together, all in a private little room you can send to one person.
 | Realtime game/emoji| LiveKit data channels (no extra WebSocket service)  |
 | Hosting            | Vercel (frontend) + a small VM for LiveKit          |
 
+## Deploying
+
+Ready to ship on Vercel's free tier — see **[DEPLOYMENT.md](DEPLOYMENT.md)** for
+the full Vercel-CLI walkthrough (env vars, Google OAuth prod config, cron).
+
 ## Quick start
 
 ```bash
