@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * TwoGether palette. Values are space-separated RGB channels so Tailwind's
+ * `rgb(var(--token) / <alpha-value>)` opacity syntax works everywhere.
+ * Dark is the default (video calls happen in low light); `.light` opts out.
+ */
+:root {
+  /* Surfaces — warm plum-tinted night */
+  --bg: 26 18 34; /* #1a1222 */
+  --surface: 36 25 47; /* #24192f */
+  --surface-raised: 48 33 62; /* #30213e */
+  --border: 66 48 82; /* #423052 */
+  --foreground: 247 240 245; /* #f7f0f5 */
+  --muted: 176 158 186; /* #b09eba */
+
+  /* Brand — coral / blush */
+  --blush-50: 255 241 244;
+  --blush-100: 255 224 232;
+  --blush-300: 255 173 190;
+  --blush-500: 255 122 145; /* primary coral */
+  --blush-600: 240 92 120;
+  --blush-700: 208 64 96;
+
+  /* Plum accents */
+  --plum-500: 138 92 176;
+  --plum-700: 92 56 128;
+  --plum-900: 44 24 64;
+
+  --peach: 255 190 152;
+}
+
+.light {
+  --bg: 255 248 250;
+  --surface: 255 255 255;
+  --surface-raised: 255 241 244;
+  --border: 240 214 224;
+  --foreground: 46 28 54;
+  --muted: 138 112 148;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-blush-500/40 text-foreground;
+  }
+  /* Warm, subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-plum-500/60;
+  }
+}
+
+@layer components {
+  /* Frosted glass card used throughout the app chrome */
+  .glass {
+    @apply border border-white/10 bg-surface/70 backdrop-blur-xl;
+  }
+  /* Primary action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+      bg-gradient-to-b from-blush-500 to-blush-600 px-6 py-3
+      font-medium text-white shadow-glow
+      transition-transform active:scale-[0.97]
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-300;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+      border border-white/10 bg-white/5 px-6 py-3 font-medium
+      text-foreground transition-colors hover:bg-white/10
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-300;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on horizontally-scrollable control clusters (mobile). */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

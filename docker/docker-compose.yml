@@ -1,0 +1,19 @@
+# Local LiveKit dev server — for offline development only.
+# Production uses LiveKit Cloud (free tier). See docker/README.md.
+#
+# Start:  cd docker && docker compose up
+# Uses the well-known dev credentials  devkey / secret  which match the
+# LiveKit block in .env.example, so no extra config is needed for local dev.
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.8
+    # --dev enables the built-in devkey/secret and relaxed local settings.
+    command: --config /etc/livekit.yaml --dev --bind 0.0.0.0
+    restart: unless-stopped
+    ports:
+      - "7880:7880" # signaling (ws) + HTTP
+      - "7881:7881" # RTC over TCP fallback
+      - "50000-50100:50000-50100/udp" # RTC media (UDP)
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml

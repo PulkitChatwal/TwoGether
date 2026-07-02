@@ -1,0 +1,13 @@
+# LiveKit local dev config. The `--dev` flag in docker-compose already injects
+# the devkey/secret pair and relaxes settings; this file just pins ports so the
+# UDP range matches what compose publishes.
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  # Local dev: clients connect via localhost, no external IP needed.
+  use_external_ip: false
+# Dev credentials (match .env.example). NEVER use these in production.
+keys:
+  devkey: secret
