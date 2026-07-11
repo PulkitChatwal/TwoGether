@@ -36,3 +36,4 @@ yarn-error.log*
 
 # livekit local data
 /docker/.livekit-data
+.env*
